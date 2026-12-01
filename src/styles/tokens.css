@@ -1,0 +1,111 @@
+/* ==========================================================================
+   TOKENS
+   The visual language follows UI Stacks: neutral surfaces, hairline borders,
+   layered soft shadows, Geist type and a single blue accent. Every colour is
+   defined once here with light-dark(), so the theme setting only changes the
+   browser's color-scheme (see theme.js).
+   ========================================================================== */
+
+:root { color-scheme: light dark; }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+:root {
+  /* Surfaces */
+  --bg:            light-dark(#f4f4f5, #15171a);
+  --canvas:        light-dark(#f4f4f5, #15171a);
+  --surface:       light-dark(#ffffff, #1d1f23);
+  --raised:        light-dark(#ffffff, #26292e);
+  --subtle:        light-dark(#f4f4f5, #191b1f);
+  --muted:         light-dark(#eaeaec, #272a2f);
+  --track:         light-dark(#e4e4e7, #26292e);
+  --track-strong:  light-dark(#d4d4d8, #3c4148);
+  --field-bg:      light-dark(#ffffff, #202329);
+  --seg-active:    light-dark(#ffffff, #30343a);
+  --tab-bg:        light-dark(rgb(255 255 255 / 0.82), rgb(21 23 26 / 0.90));
+
+  /* Text */
+  --fg:        light-dark(#18181b, #f3f4f6);
+  --fg-muted:  light-dark(#535358, #b3b7be);
+  --fg-subtle: light-dark(#67676c, #8d929a);
+
+  /* Lines */
+  --border:      light-dark(#e4e4e7, #26292e);
+  --border-soft: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.06));
+  --edge:        light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.09));
+
+  /* Accent — selection, links, charts. */
+  --select:      light-dark(#1e6af1, #7aa2ff);
+  --select-soft: light-dark(#eef5ff, #172441);
+  --select-text: light-dark(#1a52d2, #a8c4ff);
+  --selected:    light-dark(#1e6af1, #c7d8ff);
+  --selected-fg: light-dark(#ffffff, #0b1220);
+
+  /* Status */
+  --success:      light-dark(#12a150, #7ee2a8);
+  --success-soft: light-dark(#eaf8ef, #152b1e);
+  --success-text: light-dark(#0d7a3d, #9cf0bd);
+  --warning:      light-dark(#c27803, #f3c266);
+  --warning-soft: light-dark(#fff6e5, #332713);
+  --warning-text: light-dark(#946200, #f7ce83);
+  --danger:       light-dark(#e5484d, #ff8585);
+  --danger-soft:  light-dark(#fff0f0, #331c1f);
+  --danger-text:  light-dark(#c42f35, #ff9d9d);
+  --on-success:   light-dark(#ffffff, #0b1f12);
+
+  /* Inverse / primary button */
+  --inverse:    light-dark(#2b2b30, #eef0f2);
+  --inverse-fg: light-dark(#ffffff, #0b0c0e);
+
+  /* Elevation — one hairline from the border, not a second ring in the shadow */
+  --shadow-card: 0 1px 1px light-dark(rgb(0 0 0 / 0.02), rgb(0 0 0 / 0.16)),
+                 0 8px 20px light-dark(rgb(0 0 0 / 0.035), rgb(0 0 0 / 0.12));
+  --shadow-overlay: 0 0 0 1px var(--edge),
+                    0 2px 8px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.40)),
+                    0 24px 64px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.65));
+  --scrim: light-dark(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.68));
+
+  /* Type */
+  --font:      'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Spacing — 4px grid */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 20px;
+  --s6: 24px; --s7: 28px; --s8: 32px; --s10: 40px;
+
+  /* Shape */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-2xl: 20px;
+  --r-full: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: 120ms;
+
+  /* Layout */
+  --app-width: 480px;
+  --screen-pad: 20px;
+  --tabbar-h: 64px;
+  --tabbar-gap: 16px;
+
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --fg-muted: light-dark(#3d4348, #c4cad0);
+    --fg-subtle: light-dark(#4a5056, #b7bec6);
+    --border: light-dark(#8b9198, #6b737b);
+    --edge: light-dark(rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.30));
+  }
+}
+
+/* Dark mode relies on surface steps and hairlines, not card shadows. */
+:root[data-theme='dark'] { --shadow-card: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { --shadow-card: none; }
+}

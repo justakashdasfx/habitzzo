@@ -1,0 +1,193 @@
+/* ==========================================================================
+   TRACK — BODY
+   ========================================================================== */
+
+.measure-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.measure-card {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+  transition: transform var(--press) var(--ease-out), background var(--press) var(--ease-out);
+}
+.measure-card:active { transform: scale(0.985); }
+.measure-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+.measure-value {
+  font-family: var(--font-mono);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.measure-value small {
+  font-family: var(--font);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--fg-subtle);
+}
+.measure-meta {
+  font-size: 0.6875rem;
+  color: var(--fg-subtle);
+}
+.measure-change { color: var(--fg-subtle); }
+.track-hint {
+  margin: 12px 4px 0;
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+}
+
+/* Detail */
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+}
+.detail-title { flex: 1; min-width: 0; }
+.detail-title h1 { font-size: 1.5rem; margin-top: 1px; }
+
+.measure-summary { padding: var(--s4); }
+.measure-latest {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+.measure-latest span {
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+}
+.measure-subline {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+}
+.measure-summary .seg {
+  display: flex;
+  width: 100%;
+  margin-top: 16px;
+}
+.measure-summary .seg button { flex: 1; }
+
+/* Chart */
+.chart { margin-top: 16px; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart-line {
+  fill: none;
+  stroke: var(--select);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart-trend {
+  fill: none;
+  stroke: var(--fg-subtle);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.65;
+}
+.chart-dot {
+  fill: var(--select);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.chart-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-top: 8px;
+  font-size: 0.6875rem;
+  color: var(--fg-subtle);
+}
+.chart-range {
+  margin-top: 6px;
+  font-size: 0.6875rem;
+  color: var(--fg-subtle);
+}
+.chart-empty {
+  padding: 28px 0 12px;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--fg-subtle);
+}
+
+/* History */
+.measure-entry {
+  display: grid;
+  grid-template-columns: 1fr auto 32px;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 48px;
+  padding: 6px 8px 6px 14px;
+}
+.measure-entry + .measure-entry { border-top: 1px solid var(--border); }
+.entry-date { font-size: 0.8125rem; color: var(--fg-muted); }
+.entry-value {
+  font-size: 0.8125rem;
+  color: var(--fg);
+}
+.entry-value small {
+  font-family: var(--font);
+  font-size: 0.6875rem;
+  color: var(--fg-subtle);
+}
+.entry-delete {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--fg-subtle);
+  border-radius: var(--r-sm);
+  touch-action: manipulation;
+}
+.entry-delete::after { content: ''; position: absolute; inset: -6px; }
+.entry-delete:active { background: var(--danger-soft); color: var(--danger-text); }
+
+/* Select */
+.select-wrap { position: relative; display: block; }
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+}
+.select-wrap > svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--fg-subtle);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .measure-card:hover { background: var(--subtle); }
+  .entry-delete:hover { color: var(--danger-text); background: var(--danger-soft); }
+}
+
+@media (max-width: 380px) {
+  .measure-value { font-size: 1.25rem; }
+  .measure-latest { font-size: 2.125rem; }
+}
