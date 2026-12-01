@@ -174,7 +174,7 @@ h3 { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
 }
 .page-head > div { min-width: 0; }
 .page-head h1 { margin-bottom: 2px; }
-.head-actions { display: flex; align-items: center; gap: var(--s2); flex: none; }
+.head-actions { display: flex; align-items: center; gap: var(--s2); flex: none; margin-top: -8px; }
 .page-sub {
   color: var(--fg-muted);
   font-size: 0.875rem;
@@ -430,7 +430,8 @@ h3 { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
   .btn:hover { background: var(--subtle); }
   .btn.primary:hover { background: var(--inverse); filter: brightness(1.05); }
   .iconbtn:hover { background: var(--subtle); }
-  .tab:hover { color: var(--fg); }
+  .tab:not([aria-current='page']):hover { color: var(--fg); }
+  .tab[aria-current='page']:hover { color: var(--selected-fg); }
   .seg button:hover { color: var(--fg); }
   .fab:hover { filter: brightness(1.06); }
   .field:hover { border-color: var(--track-strong); }

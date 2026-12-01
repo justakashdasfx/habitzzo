@@ -130,7 +130,7 @@ export default function Settings() {
             label="Week starts on"
             value={settings.weekStart || 'mon'}
             onChange={(weekStart) => setSettings({ weekStart })}
-            options={[['sun', 'Sun'], ['mon', 'Mon']]}
+            options={[['sun', 'Sun'], ['mon', 'Mon'], ['sat', 'Sat']]}
           />
         </div>
       </div>
@@ -140,7 +140,7 @@ export default function Settings() {
         <label className="setting-row stack" htmlFor="sync-key">
           <span className="setting-copy">
             <span className="setting-title">Sync key</span>
-            <span className="setting-hint">The same key on every device. Use the SYNC_KEY from Vercel.</span>
+            <span className="setting-hint">The same key on every device. Changes sync automatically when a key is set.</span>
           </span>
           <input
             id="sync-key"

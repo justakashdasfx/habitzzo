@@ -12,18 +12,17 @@
   min-height: 28px;
 }
 .date-step {
-  position: relative;
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   flex: none;
   display: grid;
   place-items: center;
+  margin-block: -8px;
   color: var(--fg-subtle);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-lg);
   touch-action: manipulation;
   transition: transform var(--press) var(--ease-out), color var(--press) var(--ease-out), background var(--press) var(--ease-out);
 }
-.date-step::after { content: ''; position: absolute; inset: -8px; }
 .date-step:active { color: var(--fg); background: var(--subtle); transform: scale(0.94); }
 .date-step:disabled { opacity: 0.3; pointer-events: none; }
 .date-pick {
@@ -160,7 +159,7 @@
 
 .habit-main {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   width: 100%;
   min-height: 68px;
@@ -186,8 +185,16 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-top: 1px;
 }
+.habit-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.habit-row.number .habit-copy {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.habit-row.number .habit-text { flex: 1 1 96px; }
+.habit-row.number .stepper { margin-top: 0; margin-left: auto; }
 .habit-name {
   font-size: 0.9375rem;
   font-weight: 500;

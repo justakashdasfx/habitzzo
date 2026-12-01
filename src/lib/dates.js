@@ -13,9 +13,11 @@ export const addDays = (key, amount) => {
   return dateKey(new Date(date.getFullYear(), date.getMonth(), date.getDate() + amount))
 }
 
+const WEEK_START_INDEX = { sun: 0, mon: 1, sat: 6 }
+
 export const startOfWeek = (key, weekStart = 'mon') => {
   const date = parseDate(key)
-  const target = weekStart === 'sun' ? 0 : 1
+  const target = WEEK_START_INDEX[weekStart] ?? 1
   const diff = (date.getDay() - target + 7) % 7
   return addDays(key, -diff)
 }
@@ -31,7 +33,7 @@ export const lastDays = (days, end = today()) =>
 export const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 export const orderedWeekdays = (weekStart = 'mon') => {
-  const start = weekStart === 'sun' ? 0 : 1
+  const start = WEEK_START_INDEX[weekStart] ?? 1
   return Array.from({ length: 7 }, (_, index) => {
     const value = (start + index) % 7
     return { value, label: WEEKDAYS[value] }

@@ -31,6 +31,11 @@ export async function syncNow() {
 export function startSync() {
   useStore.subscribe((st, prev) => { if (st.rev !== prev.rev) scheduleSync() })
   addEventListener('online', syncNow)
+  addEventListener('focus', syncNow)
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncNow() })
+  // Pull changes made on another device even when this tab stays open and idle.
+  setInterval(() => {
+    if (useStore.getState().syncKey && navigator.onLine) syncNow()
+  }, 60_000)
   syncNow()
 }

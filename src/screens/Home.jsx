@@ -63,7 +63,7 @@ export default function Home() {
         <div>
           <div className="date-line">
             <button className="date-step" aria-label="Previous day" onClick={() => setDay(addDays(day, -1))}>
-              <CaretLeft size={14} />
+              <CaretLeft size={16} />
             </button>
             <label className="date-pick">
               <span className="date-full">{isToday ? longDate(parseDate(day)) : shortDate(day)}</span>
@@ -82,7 +82,7 @@ export default function Home() {
               disabled={isToday}
               onClick={() => { if (!isToday) setDay(addDays(day, 1)) }}
             >
-              <CaretRight size={14} />
+              <CaretRight size={16} />
             </button>
             {!isToday && <button className="date-today" onClick={() => setDay(today())}>Today</button>}
           </div>
@@ -157,8 +157,10 @@ export default function Home() {
                 <>
                   <HabitTile icon={habit.icon} color={habit.color} />
                   <span className="habit-copy">
-                    <span className="habit-name">{habit.name}</span>
-                    {showDesc && habit.desc && <span className="habit-desc">{habit.desc}</span>}
+                    <span className="habit-text">
+                      <span className="habit-name">{habit.name}</span>
+                      {showDesc && habit.desc && <span className="habit-desc">{habit.desc}</span>}
+                    </span>
                     {habit.type === 'number' && (
                       <NumberStepper habit={habit} value={value} onChange={(next) => setValue(habit, next)} />
                     )}
@@ -175,7 +177,7 @@ export default function Home() {
               )
 
               return habit.type === 'number' ? (
-                <div className={'habit-row' + (doneHabit ? ' is-done' : '')} key={habit.id}>
+                <div className={'habit-row number' + (doneHabit ? ' is-done' : '')} key={habit.id}>
                   <div className="habit-main static">{body}</div>
                 </div>
               ) : (
