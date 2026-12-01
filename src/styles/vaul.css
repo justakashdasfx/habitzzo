@@ -1,0 +1,71 @@
+/* Vaul's base drawer styles (the package doesn't expose style.css in exports).
+   Kept small: the sheet's visual styling lives in habits.css. */
+[data-vaul-drawer] {
+  touch-action: none;
+  will-change: transform;
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+[data-vaul-drawer][data-vaul-snap-points='false'][data-vaul-drawer-direction='bottom'][data-state='open'] {
+  animation-name: vaul-slide-from-bottom;
+}
+[data-vaul-drawer][data-vaul-snap-points='false'][data-vaul-drawer-direction='bottom'][data-state='closed'] {
+  animation-name: vaul-slide-to-bottom;
+}
+
+[data-vaul-overlay][data-vaul-snap-points='false'] {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+[data-vaul-overlay][data-vaul-snap-points='false'][data-state='open'] { animation-name: vaul-fade-in; }
+[data-vaul-overlay][data-state='closed'] { animation-name: vaul-fade-out; }
+
+[data-vaul-drawer]:not([data-vaul-custom-container='true'])::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  background-color: inherit;
+}
+[data-vaul-drawer][data-vaul-drawer-direction='bottom']::after {
+  top: 100%;
+  bottom: initial;
+  left: 0;
+  right: 0;
+  height: 200%;
+}
+
+[data-vaul-handle] {
+  display: block;
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  touch-action: pan-y;
+  opacity: 0.7;
+}
+[data-vaul-handle]:active { opacity: 1; }
+[data-vaul-handle-hitarea] {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 2.75rem);
+  height: max(100%, 2.75rem);
+  touch-action: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-vaul-drawer] { user-select: none; }
+  [data-vaul-handle]:hover { opacity: 1; }
+}
+
+@keyframes vaul-fade-in { from { opacity: 0; } }
+@keyframes vaul-fade-out { to { opacity: 0; } }
+@keyframes vaul-slide-from-bottom {
+  from { transform: translate3d(0, var(--initial-transform, 100%), 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes vaul-slide-to-bottom {
+  to { transform: translate3d(0, var(--initial-transform, 100%), 0); }
+}
