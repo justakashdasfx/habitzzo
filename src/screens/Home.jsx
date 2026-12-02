@@ -50,6 +50,7 @@ export default function Home() {
   const pct = habits.length ? Math.round((done / habits.length) * 100) : 0
   const hasDesc = habits.some((habit) => habit.desc)
   const isToday = day === today()
+  const dateLabel = isToday ? 'Today' : shortDate(day)
 
   const toggleDesc = () => {
     const next = !showDesc
@@ -66,13 +67,12 @@ export default function Home() {
               <CaretLeft size={16} />
             </button>
             <label className="date-pick">
-              <span className="date-full">{isToday ? longDate(parseDate(day)) : shortDate(day)}</span>
-              <span className="date-short">{shortDate(day)}</span>
+              <span>{dateLabel}</span>
               <input
                 type="date"
                 value={day}
                 max={today()}
-                aria-label="Choose a day to log"
+                aria-label={`Choose a day to log, ${longDate(parseDate(day))}`}
                 onChange={(event) => { if (event.target.value) setDay(event.target.value) }}
               />
             </label>
