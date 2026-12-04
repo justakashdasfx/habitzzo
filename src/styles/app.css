@@ -84,7 +84,7 @@ img { max-width: 100%; }
   bottom: calc(var(--tabbar-gap) + env(safe-area-inset-bottom, 0px));
   height: var(--tabbar-h);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   padding: 4px;
   border-radius: var(--r-full);
   background: var(--tab-bg);

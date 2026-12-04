@@ -1,0 +1,263 @@
+/* ==========================================================================
+   TIMER
+   ========================================================================== */
+
+.session-card {
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+}
+.session-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.session-count {
+  font-size: 0.6875rem;
+  color: var(--fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.session-bar {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  height: 6px;
+}
+.session-seg {
+  border-radius: var(--r-full);
+  background: var(--track);
+  transition: background var(--press) var(--ease-out);
+}
+.session-seg.is-on { background: var(--seg); }
+
+.timer-wrap {
+  display: grid;
+  place-items: center;
+  padding: 26px 0 22px;
+}
+.timer-dial {
+  --timer-color: var(--select);
+  position: relative;
+  width: min(268px, 72vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.timer-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.timer-track,
+.timer-progress {
+  fill: none;
+  stroke-width: 3;
+}
+.timer-track { stroke: var(--track); }
+.timer-progress {
+  stroke: var(--timer-color);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 500ms linear;
+}
+.timer-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 24px;
+  border-radius: 50%;
+}
+.timer-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: var(--r-full);
+  background: var(--subtle);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.timer-wrap.work .timer-mode { color: var(--select-text); }
+.timer-wrap.rest .timer-mode { color: var(--success-text); }
+.timer-wrap.is-running .timer-mode {
+  color: var(--warning-text);
+  background: var(--warning-soft);
+}
+.timer-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.timer-time {
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 12vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+.timer-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-size: 0.6875rem;
+  color: var(--fg-subtle);
+  text-align: center;
+}
+.timer-hint span { font-size: 0.625rem; opacity: 0.7; }
+.timer-dial.is-holding .timer-hint { color: var(--warning-text); }
+.timer-hold {
+  width: 88px;
+  height: 3px;
+  margin-top: 3px;
+  overflow: hidden;
+  background: var(--track);
+  border-radius: var(--r-full);
+}
+.timer-hold i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--warning);
+}
+.timer-hold.is-holding i {
+  width: 100%;
+  transition: width 650ms linear;
+}
+.timer-dial:focus-visible { outline: 2px solid var(--select); outline-offset: 4px; }
+
+.presets {
+  margin-top: 12px;
+  padding: 2px 16px;
+}
+.preset-group { padding: 12px 0; }
+.preset-group + .preset-group { border-top: 1px solid var(--border); }
+.preset-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 9px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+.preset-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--select);
+}
+.preset-dot.rest { background: var(--success); }
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.preset-chip {
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+  background: var(--subtle);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  touch-action: manipulation;
+  transition: background var(--press) var(--ease-out), color var(--press) var(--ease-out), transform var(--press) var(--ease-out);
+}
+.preset-chip:active { transform: scale(0.97); }
+.preset-chip[aria-pressed='true'] {
+  color: var(--selected-fg);
+  background: var(--selected);
+}
+.preset-add {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--fg-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  touch-action: manipulation;
+  transition: background var(--press) var(--ease-out), color var(--press) var(--ease-out), transform var(--press) var(--ease-out);
+}
+.preset-add:active { transform: scale(0.97); color: var(--fg); background: var(--subtle); }
+
+.custom-timer-body {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 2px 0 10px;
+}
+.custom-timer-label {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+.custom-timer-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--fg);
+}
+.wheel {
+  position: relative;
+  width: 88px;
+  height: 108px;
+}
+.wheel::before,
+.wheel::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  border-top: 1px dashed var(--border);
+  pointer-events: none;
+}
+.wheel::before { top: 36px; }
+.wheel::after { top: 72px; }
+.wheel-scroll {
+  height: 108px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+.wheel-scroll::-webkit-scrollbar { display: none; }
+.wheel-spacer { height: 36px; }
+.wheel-item {
+  height: 36px;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--fg-subtle);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.wheel-item.is-active { color: var(--fg); font-weight: 600; }

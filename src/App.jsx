@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
-import { House, ListChecks, ChartLineUp, Ruler, Plus } from './phosphor'
+import { House, ListChecks, Timer as TimerIcon, ChartLineUp, Ruler, Plus } from './phosphor'
 import { Toaster } from 'sonner'
 import { useStore } from './store'
 import { createHabit } from './lib/habits'
+import { useTimer } from './timerStore'
 import Home from './screens/Home'
 import Habits from './screens/Habits'
 import Stats from './screens/Stats'
 import Track from './screens/Track'
+import Timer from './screens/Timer'
 import Settings from './screens/Settings'
 import HabitSheet from './components/HabitSheet'
 
@@ -14,6 +16,7 @@ import HabitSheet from './components/HabitSheet'
 const TABS = [
   ['home', 'Home', House],
   ['habits', 'Habits', ListChecks],
+  ['timer', 'Timer', TimerIcon],
   ['stats', 'Stats', ChartLineUp],
   ['track', 'Track', Ruler],
 ]
@@ -31,6 +34,16 @@ export default function App() {
     const onHash = () => setTab(read())
     addEventListener('hashchange', onHash)
     return () => removeEventListener('hashchange', onHash)
+  }, [])
+
+  useEffect(() => {
+    const tick = () => {
+      useTimer.getState().tick()
+      useTimer.getState().resetDay()
+    }
+    tick()
+    const timer = setInterval(tick, 250)
+    return () => clearInterval(timer)
   }, [])
 
   const addHabit = (d) => {
@@ -51,6 +64,7 @@ export default function App() {
     habits: <Habits />,
     stats: <Stats />,
     track: <Track />,
+    timer: <Timer />,
     settings: <Settings />,
   }
 
@@ -59,7 +73,7 @@ export default function App() {
       {/* key remounts the screen on tab change, which also resets scroll to the top */}
       <main className="screen" key={tab}>{screens[tab]}</main>
 
-      {tab !== 'settings' && (
+      {tab !== 'settings' && tab !== 'timer' && (
         <button
           className="fab"
           aria-label={tab === 'track' ? 'Add measurement' : 'Add habit'}

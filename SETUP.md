@@ -28,10 +28,11 @@ The service worker is only registered in production builds. After the first visi
 
 ## What is in this build
 
-- Home, Habits, Stats, Track and Settings.
+- Home, Habits, Timer, Stats, Track and Settings.
 - Daily checklist, goal and log habits, reorder, archive, delete with undo.
 - Daily or weekday schedules for habits. Off days are skipped in streaks and completion.
 - Backlogging: use the date arrows or date picker on Home to log a previous day.
+- Focus/rest timer with presets, custom scroll picker and daily session bar.
 - Streaks, 7/30-day completion, 12-week heatmap, best weekday, weekly number-habit bars.
 - Body measurements (weight, body fat and body sizes), custom measurements, charts with 7D / 30D / 90D / All ranges, weight trend and history.
 - Week start, units, theme, JSON export/import.
