@@ -153,6 +153,7 @@ export default function Home() {
             {habits.map((habit) => {
               const value = valueOf(habit)
               const doneHabit = isDone(habit, value)
+              const numeric = habit.type === 'number' || habit.type === 'log'
               const body = (
                 <>
                   <HabitTile icon={habit.icon} color={habit.color} />
@@ -161,23 +162,23 @@ export default function Home() {
                       <span className="habit-name">{habit.name}</span>
                       {showDesc && habit.desc && <span className="habit-desc">{habit.desc}</span>}
                     </span>
-                    {habit.type === 'number' && (
+                    {numeric && (
                       <NumberStepper habit={habit} value={value} onChange={(next) => setValue(habit, next)} />
                     )}
                   </span>
                   <span
                     className={'check' + (doneHabit ? ' on' : '')}
-                    aria-hidden={habit.type === 'check' ? 'true' : undefined}
-                    role={habit.type === 'number' ? 'img' : undefined}
-                    aria-label={habit.type === 'number' ? (doneHabit ? 'Done' : 'Not done') : undefined}
+                    aria-hidden={!numeric ? 'true' : undefined}
+                    role={numeric ? 'img' : undefined}
+                    aria-label={numeric ? (doneHabit ? 'Done' : 'Not done') : undefined}
                   >
                     {doneHabit && <Check size={15} weight="bold" />}
                   </span>
                 </>
               )
 
-              return habit.type === 'number' ? (
-                <div className={'habit-row number' + (doneHabit ? ' is-done' : '')} key={habit.id}>
+              return numeric ? (
+                <div className={'habit-row numeric' + (doneHabit ? ' is-done' : '')} key={habit.id}>
                   <div className="habit-main static">{body}</div>
                 </div>
               ) : (

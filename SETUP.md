@@ -29,7 +29,7 @@ The service worker is only registered in production builds. After the first visi
 ## What is in this build
 
 - Home, Habits, Stats, Track and Settings.
-- Daily checklist and number habits, reorder, archive, delete with undo.
+- Daily checklist, goal and log habits, reorder, archive, delete with undo.
 - Daily or weekday schedules for habits. Off days are skipped in streaks and completion.
 - Backlogging: use the date arrows or date picker on Home to log a previous day.
 - Streaks, 7/30-day completion, 12-week heatmap, best weekday, weekly number-habit bars.

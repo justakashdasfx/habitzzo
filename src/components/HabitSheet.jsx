@@ -113,7 +113,7 @@ export default function HabitSheet({ open, habit, onClose, onSave, onDelete, onA
                   label="Habit type"
                   value={d.type}
                   onChange={(type) => up({ type })}
-                  options={[['check', 'Checklist'], ['number', 'Number']]}
+                  options={[['check', 'Checklist'], ['number', 'Goal'], ['log', 'Log']]}
                 />
               </div>
 
@@ -172,6 +172,19 @@ export default function HabitSheet({ open, habit, onClose, onSave, onDelete, onA
                     />
                   </label>
                 </div>
+              )}
+
+              {d.type === 'log' && (
+                <label className="field-group">
+                  <span className="field-label">Unit <em>Optional</em></span>
+                  <input
+                    className="field"
+                    value={d.unit}
+                    onChange={(e) => up({ unit: e.target.value })}
+                    placeholder="hours"
+                    autoComplete="off"
+                  />
+                </label>
               )}
 
               <div className="field-group">

@@ -28,7 +28,9 @@ function RowBody({ habit, archived }) {
       <span className="hmeta" title={scheduleLabel(habit.schedule)}>
         {habit.type === 'number'
           ? `${habit.target}${habit.unit ? ` ${habit.unit}` : ''} · ${scheduleShort(habit.schedule)}`
-          : scheduleShort(habit.schedule)}
+          : habit.type === 'log'
+            ? `${habit.unit || 'Log'} · ${scheduleShort(habit.schedule)}`
+            : scheduleShort(habit.schedule)}
       </span>
       <CaretRight size={15} className="chev" aria-hidden="true" />
     </>

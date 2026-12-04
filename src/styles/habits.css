@@ -182,14 +182,18 @@
   gap: 2px;
 }
 .habit-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.habit-row.number .habit-copy {
+.habit-row.numeric .habit-copy {
   flex-direction: row;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: 8px;
 }
-.habit-row.number .habit-text { flex: 1 1 96px; }
-.habit-row.number .stepper { margin-top: 0; margin-left: auto; }
+.habit-row.numeric .habit-text { flex: 1; min-width: 0; }
+.habit-row.numeric .habit-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.habit-row.numeric .stepper { flex: none; margin-top: 0; margin-left: auto; }
 .habit-name {
   font-size: 0.9375rem;
   font-weight: 500;
@@ -242,30 +246,30 @@
 .stepper {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   width: max-content;
   max-width: 100%;
-  margin-top: 6px;
+  height: 32px;
+  margin-top: 7px;
   padding: 2px;
   background: var(--muted);
-  border-radius: 11px;
-  transition: background var(--press) var(--ease-out);
+  border-radius: var(--r-lg);
 }
 .step-btn {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   flex: none;
   display: grid;
   place-items: center;
   color: var(--fg-muted);
   background: var(--surface);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   touch-action: manipulation;
-  transition: transform var(--press) var(--ease-out), background var(--press) var(--ease-out);
+  transition: transform var(--press) var(--ease-out), background var(--press) var(--ease-out), color var(--press) var(--ease-out);
 }
-.step-btn::after { content: ''; position: absolute; inset: -4px; }
-.step-btn:active { transform: scale(0.94); }
+.step-btn::after { content: ''; position: absolute; inset: -8px; }
+.step-btn:active { transform: scale(0.94); color: var(--fg); }
 .step-btn:focus-visible { outline: 2px solid var(--track-strong); outline-offset: 2px; }
 .step-field {
   display: flex;
@@ -275,8 +279,8 @@
   padding: 0 1px;
 }
 .step-field input {
-  width: 46px;
-  height: 34px;
+  width: 34px;
+  height: 28px;
   padding: 0;
   font-family: var(--font-mono);
   font-size: 1rem;
@@ -295,7 +299,7 @@
 }
 .step-target {
   font-family: var(--font-mono);
-  font-size: 0.65625rem;
+  font-size: 0.625rem;
   color: var(--fg-subtle);
   white-space: nowrap;
 }

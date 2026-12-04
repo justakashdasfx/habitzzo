@@ -10,7 +10,7 @@ export const habitFields = (d) => {
     color: d.color,
     type: d.type,
     target: d.type === 'number' && target > 0 ? target : 1,
-    unit: d.type === 'number' ? d.unit.trim() : '',
+    unit: d.type === 'number' || d.type === 'log' ? d.unit.trim() : '',
     schedule: normalizeSchedule(d.schedule),
   }
 }

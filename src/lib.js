@@ -19,8 +19,9 @@ export const activeHabits = (habits) =>
 export const archivedHabits = (habits) =>
   Object.values(habits).filter((h) => !h.deleted && h.archived).sort((a, b) => a.order - b.order)
 
-// Checklist habit: done at 1. Number habit: done when value reaches its target.
-export const isDone = (h, v) => (h.type === 'number' ? v >= h.target : v >= 1)
+// Checklist: done at 1. Goal: done at target. Log: any value above zero.
+export const isDone = (h, v) =>
+  h.type === 'number' ? v >= h.target : h.type === 'log' ? v > 0 : v >= 1
 
 export const greeting = (name) => {
   const hour = new Date().getHours()

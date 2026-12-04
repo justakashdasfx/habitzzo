@@ -48,9 +48,11 @@ export default function NumberStepper({ habit, value, onChange }) {
             if (e.key === 'Escape') { setDraft(String(value)); e.currentTarget.blur() }
           }}
         />
-        <span className="step-target">
-          / {habit.target}{habit.unit ? ` ${habit.unit}` : ''}
-        </span>
+        {habit.type === 'number' ? (
+          <span className="step-target">/ {habit.target}{habit.unit ? ` ${habit.unit}` : ''}</span>
+        ) : habit.unit ? (
+          <span className="step-target">{habit.unit}</span>
+        ) : null}
       </div>
       <button type="button" className="step-btn" aria-label={`Increase ${habit.name}`} onClick={() => step(1)}>
         <Plus size={15} weight="bold" aria-hidden="true" />

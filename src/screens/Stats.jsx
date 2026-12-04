@@ -68,7 +68,7 @@ function Heatmap({ days, selectedHabit, picked, weekdayLabels }) {
   )
 }
 
-function NumberHabitCard({ habit, logs, end }) {
+function NumericHabitCard({ habit, logs, end }) {
   const values = weeklyValues(habit, logs, 7, end)
   const max = Math.max(habit.target || 1, ...values.map((v) => v.value))
   return (
@@ -78,7 +78,11 @@ function NumberHabitCard({ habit, logs, end }) {
           <HabitTile icon={habit.icon} color={habit.color} size={32} />
           <div>
             <h3>{habit.name}</h3>
-            <p className="setting-hint">{habit.target}{habit.unit ? ` ${habit.unit}` : ''} target</p>
+            <p className="setting-hint">
+              {habit.type === 'number'
+                ? `${habit.target}${habit.unit ? ` ${habit.unit}` : ''} target`
+                : habit.unit ? `${habit.unit} logged` : 'Logged value'}
+            </p>
           </div>
         </div>
         <span className="num-total mono">{formatValue(values.reduce((sum, v) => sum + v.value, 0))}</span>
@@ -145,7 +149,7 @@ export default function Stats() {
     : heat
   const weekdays = weekdayStats(habits, logs, 30, weekStart, end)
   const weekdayLabels = weekdays.map((day) => day.label[0])
-  const numberHabits = habits.filter((habit) => habit.type === 'number')
+  const numericHabits = habits.filter((habit) => habit.type === 'number' || habit.type === 'log')
 
   return (
     <>
@@ -212,15 +216,15 @@ export default function Stats() {
         ))}
       </div>
 
-      {numberHabits.length > 0 && (
+      {numericHabits.length > 0 && (
         <>
           <div className="section-head">
-            <h2>Weekly targets</h2>
+            <h2>Weekly values</h2>
             <span className="count">Last 7 days</span>
           </div>
           <div className="num-list">
-            {numberHabits.map((habit) => (
-              <NumberHabitCard key={habit.id} habit={habit} logs={logs} end={end} />
+            {numericHabits.map((habit) => (
+              <NumericHabitCard key={habit.id} habit={habit} logs={logs} end={end} />
             ))}
           </div>
         </>
