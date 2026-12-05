@@ -69,7 +69,7 @@ export default function Timer() {
       end()
       toast('Session ended')
       navigator.vibrate?.(20)
-    }, 1000)
+    }, 2000)
   }
 
   const stopHold = () => {

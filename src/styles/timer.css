@@ -115,7 +115,7 @@
 }
 .timer-dial.is-holding .timer-hold-ring {
   opacity: 1;
-  animation: timer-hold 1000ms linear forwards;
+  animation: timer-hold 2000ms linear forwards;
 }
 @keyframes timer-hold {
   to { stroke-dashoffset: 0; }
