@@ -151,6 +151,13 @@ export default function Timer() {
               strokeDasharray="100"
               strokeDashoffset={100 - pct}
             />
+            <circle
+              className="timer-hold-ring"
+              cx="50"
+              cy="50"
+              r="41"
+              pathLength="100"
+            />
           </svg>
           <span className="timer-inner">
             <span className="timer-mode">
@@ -158,13 +165,6 @@ export default function Timer() {
               {MODE_LABEL[mode]}
             </span>
             <span className="timer-time">{formatTime(remaining)}</span>
-            <span className="timer-hint">
-              {complete ? 'Session complete' : running ? 'Tap to pause' : 'Tap to start'}
-              <span> · Hold to end</span>
-            </span>
-            <span className={'timer-hold' + (holding ? ' is-holding' : '')} aria-hidden="true">
-              <i />
-            </span>
           </span>
         </button>
       </div>

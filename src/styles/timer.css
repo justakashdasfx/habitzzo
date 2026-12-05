@@ -69,6 +69,23 @@
   stroke-linecap: round;
   transition: stroke-dashoffset 500ms linear;
 }
+.timer-hold-ring {
+  fill: none;
+  stroke: var(--warning);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+.timer-dial.is-holding .timer-hold-ring {
+  opacity: 1;
+  animation: timer-hold 650ms linear forwards;
+}
+@keyframes timer-hold {
+  to { stroke-dashoffset: 0; }
+}
 .timer-inner {
   position: relative;
   z-index: 1;
@@ -78,29 +95,23 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   padding: 0 24px;
   border-radius: 50%;
 }
 .timer-mode {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: var(--r-full);
-  background: var(--subtle);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  gap: 6px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--fg-muted);
 }
 .timer-wrap.work .timer-mode { color: var(--select-text); }
 .timer-wrap.rest .timer-mode { color: var(--success-text); }
-.timer-wrap.is-running .timer-mode {
-  color: var(--warning-text);
-  background: var(--warning-soft);
-}
+.timer-wrap.is-running .timer-mode { color: var(--warning-text); }
 .timer-dot {
   width: 5px;
   height: 5px;
@@ -109,41 +120,11 @@
 }
 .timer-time {
   font-family: var(--font-mono);
-  font-size: clamp(3rem, 12vw, 3.5rem);
-  font-weight: 600;
+  font-size: clamp(3.5rem, 14vw, 4rem);
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.065em;
   font-variant-numeric: tabular-nums;
-}
-.timer-hint {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  font-size: 0.6875rem;
-  color: var(--fg-subtle);
-  text-align: center;
-}
-.timer-hint span { font-size: 0.625rem; opacity: 0.7; }
-.timer-dial.is-holding .timer-hint { color: var(--warning-text); }
-.timer-hold {
-  width: 88px;
-  height: 3px;
-  margin-top: 3px;
-  overflow: hidden;
-  background: var(--track);
-  border-radius: var(--r-full);
-}
-.timer-hold i {
-  display: block;
-  width: 0;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--warning);
-}
-.timer-hold.is-holding i {
-  width: 100%;
-  transition: width 650ms linear;
 }
 .timer-dial:focus-visible { outline: 2px solid var(--select); outline-offset: 4px; }
 
