@@ -128,7 +128,7 @@ export default function Timer() {
         <div className="session-head">
           <span className="eyebrow">Today</span>
           <span className="session-count">
-            {count > 8 ? `${count} sessions` : `${count} of 8 sessions`}
+            {count === 1 ? '1 session' : `${count} sessions`}
           </span>
         </div>
         <div className="session-bar" role="img" aria-label={`${count} sessions completed today`}>
