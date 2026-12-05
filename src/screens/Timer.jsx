@@ -69,7 +69,7 @@ export default function Timer() {
       end()
       toast('Session ended')
       navigator.vibrate?.(20)
-    }, 650)
+    }, 1000)
   }
 
   const stopHold = () => {
@@ -181,7 +181,7 @@ export default function Timer() {
         </button>
         <span className={`timer-state ${running ? 'running' : complete ? 'complete' : 'paused'}`} role="status">
           <i aria-hidden="true" />
-          {running ? 'Running' : complete ? 'Complete' : 'Paused'}
+          <span className="sr-only">{running ? 'Running' : complete ? 'Complete' : 'Paused'}</span>
         </span>
       </div>
 

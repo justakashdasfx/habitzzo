@@ -73,14 +73,12 @@
 .timer-state {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  justify-content: center;
   color: var(--fg-muted);
 }
 .timer-state i {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: currentColor;
 }
@@ -137,7 +135,7 @@
 }
 .timer-dial.is-holding .timer-hold-ring {
   opacity: 1;
-  animation: timer-hold 650ms linear forwards;
+  animation: timer-hold 1000ms linear forwards;
 }
 @keyframes timer-hold {
   to { stroke-dashoffset: 0; }
