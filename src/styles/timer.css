@@ -99,25 +99,6 @@
   padding: 0 24px;
   border-radius: 50%;
 }
-.timer-mode {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-}
-.timer-wrap.work .timer-mode { color: var(--select-text); }
-.timer-wrap.rest .timer-mode { color: var(--success-text); }
-.timer-wrap.is-running .timer-mode { color: var(--warning-text); }
-.timer-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-}
 .timer-time {
   font-family: var(--font-mono);
   font-size: clamp(3.5rem, 14vw, 4rem);

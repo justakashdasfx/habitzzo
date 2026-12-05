@@ -20,6 +20,15 @@ const formatTime = (seconds) => {
   return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`
 }
 
+const formatDuration = (seconds) => {
+  const total = Math.max(1, Math.round(seconds / 60))
+  const hours = Math.floor(total / 60)
+  const minutes = total % 60
+  if (hours && minutes) return `${hours}h ${minutes}m`
+  if (hours) return `${hours}h`
+  return `${minutes} min`
+}
+
 export default function Timer() {
   const mode = useTimer((state) => state.mode)
   const duration = useTimer((state) => state.duration)
@@ -98,7 +107,7 @@ export default function Timer() {
       <header className="page-head">
         <div>
           <h1>Timer</h1>
-          <p className="page-sub">Focus, then rest.</p>
+          <p className="page-sub">{MODE_LABEL[mode]} · {formatDuration(duration)}</p>
         </div>
         <SettingsButton />
       </header>
@@ -160,10 +169,6 @@ export default function Timer() {
             />
           </svg>
           <span className="timer-inner">
-            <span className="timer-mode">
-              <i className={`timer-dot ${mode}`} aria-hidden="true" />
-              {MODE_LABEL[mode]}
-            </span>
             <span className="timer-time">{formatTime(remaining)}</span>
           </span>
         </button>
