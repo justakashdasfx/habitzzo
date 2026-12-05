@@ -39,6 +39,7 @@ export default function Timer() {
   const toggle = useTimer((state) => state.toggle)
   const end = useTimer((state) => state.end)
 
+  const [holding, setHolding] = useState(false)
   const [customOpen, setCustomOpen] = useState({ open: false, mode: 'work' })
   const [customMinutes, setCustomMinutes] = useState({ work: 25, rest: 5 })
   const holdTimer = useRef(null)
@@ -60,9 +61,11 @@ export default function Timer() {
   const beginHold = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     holdTriggered.current = false
+    setHolding(true)
     clearTimeout(holdTimer.current)
     holdTimer.current = setTimeout(() => {
       holdTriggered.current = true
+      setHolding(false)
       end()
       toast('Session ended')
       navigator.vibrate?.(20)
@@ -71,6 +74,7 @@ export default function Timer() {
 
   const stopHold = () => {
     clearTimeout(holdTimer.current)
+    setHolding(false)
   }
 
   const handleClick = () => {
@@ -125,7 +129,7 @@ export default function Timer() {
       <div className={`timer-wrap ${mode}${running ? ' is-running' : ''}`}>
         <button
           type="button"
-          className="timer-dial"
+          className={'timer-dial' + (holding ? ' is-holding' : '')}
           style={{ '--timer-color': color }}
           aria-label={`${MODE_LABEL[mode]} timer, ${formatTime(remaining)}. Tap to ${running ? 'pause' : 'start'}. Hold to end.`}
           onClick={handleClick}
@@ -152,6 +156,13 @@ export default function Timer() {
               strokeDasharray="100"
               strokeDashoffset={100 - pct}
             />
+            <circle
+              className="timer-hold-ring"
+              cx="50"
+              cy="50"
+              r="41"
+              pathLength="100"
+            />
           </svg>
           <span className="timer-inner">
             <span className="timer-time">{formatTime(remaining)}</span>
@@ -168,10 +179,6 @@ export default function Timer() {
         >
           {complete ? <ArrowCounterClockwise size={22} weight="bold" /> : running ? <Pause size={22} weight="fill" /> : <Play size={22} weight="fill" />}
         </button>
-        <span className={`timer-state ${running ? 'running' : complete ? 'complete' : 'paused'}`} role="status">
-          <i aria-hidden="true" />
-          <span className="sr-only">{running ? 'Running' : complete ? 'Complete' : 'Paused'}</span>
-        </span>
       </div>
 
       <section className="presets card">

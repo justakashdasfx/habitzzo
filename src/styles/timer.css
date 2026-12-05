@@ -70,26 +70,6 @@
 }
 .timer-toggle.rest { background: var(--success); }
 .timer-toggle:active { transform: scale(0.94); }
-.timer-state {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--fg-muted);
-}
-.timer-state i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.timer-state.running { color: var(--warning-text); }
-.timer-state.running i { animation: timer-live 1.2s ease-in-out infinite; }
-.timer-state.complete { color: var(--success-text); }
-.timer-state.paused { color: var(--fg-muted); }
-@keyframes timer-live {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 1; }
-}
 .timer-dial {
   --timer-color: var(--select);
   position: relative;
@@ -122,6 +102,23 @@
   stroke: var(--timer-color);
   stroke-linecap: round;
   transition: stroke-dashoffset 500ms linear;
+}
+.timer-hold-ring {
+  fill: none;
+  stroke: var(--warning);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+.timer-dial.is-holding .timer-hold-ring {
+  opacity: 1;
+  animation: timer-hold 1000ms linear forwards;
+}
+@keyframes timer-hold {
+  to { stroke-dashoffset: 0; }
 }
 .timer-inner {
   position: relative;
