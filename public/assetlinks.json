@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.habitzzo.app",
+    "sha256_cert_fingerprints": ["F6:08:DA:65:68:7E:3D:AC:76:E9:B5:55:25:70:1E:8A:69:F1:FC:E6:A3:76:2F:54:9D:B8:20:86:F9:B4:63:1F"]
+  }
+}]
