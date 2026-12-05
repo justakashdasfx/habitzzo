@@ -42,13 +42,18 @@ export default function Timer() {
   const [holding, setHolding] = useState(false)
   const [customOpen, setCustomOpen] = useState({ open: false, mode: 'work' })
   const [customMinutes, setCustomMinutes] = useState({ work: 25, rest: 5 })
-  const holdTimer = useRef(null)
+  const holdDelay = useRef(null)
+  const holdEnd = useRef(null)
+  const holdAttempted = useRef(false)
   const holdTriggered = useRef(false)
   const wasRunning = useRef(running)
 
   useEffect(() => {
     useTimer.getState().resetDay()
-    return () => clearTimeout(holdTimer.current)
+    return () => {
+      clearTimeout(holdDelay.current)
+      clearTimeout(holdEnd.current)
+    }
   }, [])
 
   useEffect(() => {
@@ -61,25 +66,36 @@ export default function Timer() {
   const beginHold = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     holdTriggered.current = false
-    setHolding(true)
-    clearTimeout(holdTimer.current)
-    holdTimer.current = setTimeout(() => {
-      holdTriggered.current = true
-      setHolding(false)
-      end()
-      toast('Session ended')
-      navigator.vibrate?.(20)
-    }, 2000)
+    holdAttempted.current = false
+    clearTimeout(holdDelay.current)
+    clearTimeout(holdEnd.current)
+
+    // Do nothing for the first second, so a simple press/tap still toggles.
+    holdDelay.current = setTimeout(() => {
+      holdAttempted.current = true
+      setHolding(true)
+
+      // The visible hold ring fills for two seconds; total hold is three.
+      holdEnd.current = setTimeout(() => {
+        holdTriggered.current = true
+        setHolding(false)
+        end()
+        toast('Session ended')
+        navigator.vibrate?.(20)
+      }, 2000)
+    }, 1000)
   }
 
   const stopHold = () => {
-    clearTimeout(holdTimer.current)
+    clearTimeout(holdDelay.current)
+    clearTimeout(holdEnd.current)
     setHolding(false)
   }
 
   const handleClick = () => {
-    if (holdTriggered.current) {
+    if (holdTriggered.current || holdAttempted.current) {
       holdTriggered.current = false
+      holdAttempted.current = false
       return
     }
     toggle()
