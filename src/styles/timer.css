@@ -34,7 +34,63 @@
 .timer-wrap {
   display: grid;
   place-items: center;
-  padding: 26px 0 22px;
+  padding: 26px 0 16px;
+}
+.timer-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mode-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--select);
+}
+.mode-dot.rest { background: var(--success); }
+.timer-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.timer-toggle {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--selected-fg);
+  background: var(--select);
+  border-radius: 50%;
+  touch-action: manipulation;
+  transition: transform var(--press) var(--ease-out), filter var(--press) var(--ease-out);
+}
+.timer-toggle.rest { background: var(--success); }
+.timer-toggle:active { transform: scale(0.94); }
+.timer-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+.timer-state i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.timer-state.running { color: var(--warning-text); }
+.timer-state.running i { animation: timer-live 1.2s ease-in-out infinite; }
+.timer-state.complete { color: var(--success-text); }
+.timer-state.paused { color: var(--fg-muted); }
+@keyframes timer-live {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
 }
 .timer-dial {
   --timer-color: var(--select);

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { Plus } from '../phosphor'
+import { ArrowCounterClockwise, Pause, Play, Plus } from '../phosphor'
 import { useTimer } from '../timerStore'
 import SettingsButton from '../components/SettingsButton'
 import CustomTimerSheet from '../components/CustomTimerSheet'
@@ -96,18 +96,14 @@ export default function Timer() {
   const pct = duration > 0 ? Math.min(100, Math.max(0, ((duration - remaining) / duration) * 100)) : 0
   const complete = remaining === 0 && !running
   const count = sessions.length
-  const color = complete
-    ? 'var(--success)'
-    : running
-      ? 'var(--warning)'
-      : mode === 'rest' ? 'var(--success)' : 'var(--select)'
+  const color = mode === 'rest' ? 'var(--success)' : 'var(--select)'
 
   return (
     <>
       <header className="page-head">
         <div>
           <h1>Timer</h1>
-          <p className="page-sub">{MODE_LABEL[mode]} · {formatDuration(duration)}</p>
+          <p className="page-sub timer-subtitle"><span className={`mode-dot ${mode}`} aria-hidden="true" />{MODE_LABEL[mode]} · {formatDuration(duration)}</p>
         </div>
         <SettingsButton />
       </header>
@@ -172,6 +168,21 @@ export default function Timer() {
             <span className="timer-time">{formatTime(remaining)}</span>
           </span>
         </button>
+      </div>
+
+      <div className="timer-status">
+        <button
+          type="button"
+          className={`timer-toggle ${mode}`}
+          aria-label={complete ? 'Restart timer' : running ? 'Pause timer' : 'Start timer'}
+          onClick={toggle}
+        >
+          {complete ? <ArrowCounterClockwise size={22} weight="bold" /> : running ? <Pause size={22} weight="fill" /> : <Play size={22} weight="fill" />}
+        </button>
+        <span className={`timer-state ${running ? 'running' : complete ? 'complete' : 'paused'}`} role="status">
+          <i aria-hidden="true" />
+          {running ? 'Running' : complete ? 'Complete' : 'Paused'}
+        </span>
       </div>
 
       <section className="presets card">

@@ -1,6 +1,8 @@
 // Only the Phosphor icons this app uses, imported one file at a time so the
 // bundle doesn't pull in the entire icon set.
 export { Archive } from '@phosphor-icons/react/dist/csr/Archive'
+export { Play } from '@phosphor-icons/react/dist/csr/Play'
+export { Pause } from '@phosphor-icons/react/dist/csr/Pause'
 export { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft'
 export { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown'
 export { CaretLeft } from '@phosphor-icons/react/dist/csr/CaretLeft'
